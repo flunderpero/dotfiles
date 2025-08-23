@@ -32,7 +32,7 @@ local function create_popup_window(opts)
     }
     local win = vim.api.nvim_open_win(buf, true, win_config)
     vim.keymap.set("n", "gf", M.open_file_under_cursor, { buffer = buf })
-    vim.keymap.set("n", "<leader>gf", M.parse_stacktrace_and_populate_quickfix, { buffer = buf })
+    -- fixme vim.keymap.set("n", "<leader>gf", M.parse_stacktrace_and_populate_quickfix, { buffer = buf })
     return { buf = buf, win = win }
 end
 

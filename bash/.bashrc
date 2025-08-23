@@ -155,6 +155,9 @@ _fzf_compgen_dir() {
 export LANG=en_US.UTF-8
 export SSH_KEY_PATH="~/.ssh/id_rsa"
 
+# "Bob" is your friendly NeoVim version manager. :)
+[ -f "$HOME/.local/share/bob/env/env.sh" ] && \
+    . "$HOME/.local/share/bob/env/env.sh"
 # Aliases and functions
 [ -f "$HOME/.bash_aliases" ] && source "$HOME/.bash_aliases"
 [ -f "$HOME/.bash_functions" ] && source "$HOME/.bash_functions"
