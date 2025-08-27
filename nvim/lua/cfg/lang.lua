@@ -9,21 +9,20 @@ end
 -- Enable LSP's for languages that don't need more configuration
 -- (and thus don't need a `lang_xxx.lua` file).
 vim.lsp.enable("asm_lsp")
+vim.lsp.enable("html")
+vim.lsp.enable("lua_ls")
+vim.lsp.enable("terraformls")
+vim.lsp.enable("yamlls")
+vim.lsp.enable("clangd")
 
 -- CSS
 vim.lsp.enable("cssls")
 vim.lsp.enable("stylelint_lsp")
 vim.lsp.enable("tailwindcss")
 
-vim.lsp.enable("html")
-vim.lsp.enable("lua_ls")
-
 -- Python
 vim.lsp.enable("pyright")
 vim.lsp.enable("ruff")
-
-vim.lsp.enable("terraformls")
-vim.lsp.enable("yamlls")
 
 -- Global diagnostics settings - only highlight really important errors.
 vim.diagnostic.config({
