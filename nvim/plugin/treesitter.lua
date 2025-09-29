@@ -69,7 +69,7 @@ vim.keymap.set({ "x", "o" }, "ib", function()
 end)
 
 vim.keymap.set("n", "ti", vim.treesitter.inspect_tree)
-vim.keymap.set("n", "th", ":TSHighlightCapturesUnderCursor<CR>")
+vim.keymap.set("n", "th", ":Inspect<CR>")
 
 vim.api.nvim_create_autocmd("BufWrite", {
 	pattern = { "*.scm" },
