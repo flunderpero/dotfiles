@@ -12,12 +12,12 @@ require("nightfox").setup({
 		},
 	},
 	groups = {
-		all_fixme = {
+		all = {
 			-- All in all we want to reduce the number of colors being used as
 			-- it gets confusing and just too colorful sometimes.
-			-- First of all, don't treat builtins and macros any special.
 			["@function.builtin"] = { link = "@function" },
 			["@variable.builtin"] = { link = "@variable" },
+			["@variable.parameter"] = { link = "@variable" },
 			["@type.builtin"] = { link = "@type" },
 			["@function.macro"] = { link = "@function" },
 			["PreProc"] = { link = "@function" },
@@ -35,7 +35,7 @@ require("nightfox").setup({
 		},
 	},
 	specs = {
-		all_fixme = {
+		all = {
 			syntax = {
 				keyword = "pink",
 				operator = "orange",
