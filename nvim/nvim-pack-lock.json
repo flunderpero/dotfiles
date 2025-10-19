@@ -1,0 +1,47 @@
+{
+  "plugins": {
+    "Comment.nvim": [],
+    "conform.nvim": {
+      "rev": "fbcb4fa"
+    },
+    "diffview.nvim": [],
+    "fzf-lua": {
+      "rev": "d45ce94"
+    },
+    "gitsigns.nvim": [],
+    "mason-lspconfig.nvim": {
+      "rev": "2304ff6"
+    },
+    "mason.nvim": [],
+    "mini.notify": [],
+    "nightfox.nvim": [],
+    "nui.nvim": [],
+    "nvim-autopairs": {
+      "rev": "7a2c97c"
+    },
+    "nvim-dap": {
+      "rev": "6782b09"
+    },
+    "nvim-dap-go": [],
+    "nvim-dap-ui": [],
+    "nvim-dap-virtual-text": [],
+    "nvim-nio": [],
+    "nvim-treesitter": {
+      "rev": "71bf1665",
+      "version": "'main'"
+    },
+    "nvim-treesitter-textobjects": {
+      "version": "'main'"
+    },
+    "plenary.nvim": [],
+    "quicktest.nvim": [],
+    "supermaven-nvim": [],
+    "undotree": [],
+    "vim-abolish": [],
+    "vim-fugitive": [],
+    "vim-just": [],
+    "vim-repeat": [],
+    "vim-surround": [],
+    "vim-unimpaired": []
+  }
+}
