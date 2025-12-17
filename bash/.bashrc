@@ -1,8 +1,8 @@
-# [[ VI mode ]]
+# >>> VI mode
 
 set -o vi
 
-# [[ History ]]
+# >>> History
 
 HISTCONTROL=ignoreboth:erasedups
 HISTSIZE=10000
@@ -12,7 +12,7 @@ shopt -s histappend
 bind '"\e[A": history-substring-search-backward'
 bind '"\e[B": history-substring-search-forward'
 
-# [[ Completion ]]
+# >>> Completion
 
 if [[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
   . /opt/homebrew/etc/profile.d/bash_completion.sh
@@ -24,7 +24,7 @@ fi
 bind 'set show-all-if-ambiguous on'
 bind 'set completion-ignore-case on'
 
-# [[ Prompt ]]
+# >>> Prompt
 
 PROMPT_COMMAND=__prompt
 
@@ -52,7 +52,7 @@ __prompt() {
     PS1=$"$blue$pwd$colrst$rspace$blue$right$colrst\n${exit}❯ $colrst"
 }
 
-# [[ SSH session ends here. ]]
+# >>> SSH session ends here.
 
 if [ -n "$SSH_CLIENT" ] ; then
     __rprompt() {
@@ -63,7 +63,7 @@ if [ -n "$SSH_CLIENT" ] ; then
     return 0
 fi
 
-# [[ Path ]]
+# >>> Path
 
 # We want to be very specific about our $PATH. 
 # That's why we start from an empty PATH.
@@ -81,7 +81,7 @@ PATH="$PATH:/bin"
 PATH="$PATH:/sbin"
 PATH="$PATH:$HOME/.krew/bin"
 
-# [[ Custom source command ]]
+# >>> Custom source command
 
 # Sourcing command output - like many tools require us to do these days - can be
 # slow, so use this function to cache the output.
@@ -99,7 +99,7 @@ source_cached_command() {
     ("$@" > $tmp_file &)
 }
 
-# [[ Homebrew ]]
+# >>> Homebrew
 
 export HOMEBREW_HOME="/opt/homebrew"
 eval "$($HOMEBREW_HOME/bin/brew shellenv)"
@@ -109,10 +109,11 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 # Prefer the GNU versions over the MacOS built-ins.
 # (https://gist.github.com/skyzyx/3438280b18e4f7c490db8a2a2ca0b9da)
 for bindir in "${HOMEBREW_HOME}/opt/"gnu-*"/libexec/gnubin"; do export PATH=$bindir:$PATH; done
+for bin in grep; do export PATH="/opt/homebrew/opt/$bin/libexec/gnubin:$PATH"; done
 export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
 export PATH="/opt/homebrew/opt/findutils/libexec/gnubin:$PATH"
 
-# [[ Prompt cont'd ]]
+# >>> Prompt cont'd
 
 # Add the active gcloud-project to the right prompt. We need to directly access
 # the gcloud config files because the actual `gcloud` command is quite slow.
@@ -129,7 +130,7 @@ __rprompt() {
     fi & 
 )
 
-# [[ fzf ]]
+# >>> fzf
 
 # We are using `fd` instead of `find`.
 export FZF_DEFAULT_COMMAND='fd --type f --follow --strip-cwd-prefix --hidden --exclude .git --exclude node_modules'
@@ -152,7 +153,7 @@ _fzf_compgen_dir() {
   fd --type d --hidden --follow --exclude .git --exclude node_modules . "$1"
 }
 
-# [[ Misc ]]
+# >>> Misc
 
 export LANG=en_US.UTF-8
 export SSH_KEY_PATH="~/.ssh/id_rsa"
@@ -164,7 +165,7 @@ export SSH_KEY_PATH="~/.ssh/id_rsa"
 [ -f "$HOME/.bash_aliases" ] && source "$HOME/.bash_aliases"
 [ -f "$HOME/.bash_functions" ] && source "$HOME/.bash_functions"
 
-# [[ Languages and tools ]]
+# >>> Languages and tools
 
 # Google Cloud SDK
 source "$HOME/src/google-cloud-sdk/path.bash.inc"
@@ -227,7 +228,7 @@ export PATH="$PATH:$HOME/.deno/bin"
 # Rust
 export PATH="$PATH:$HOME/.cargo/bin"
 
-# [[ Configure our main dev project at the time. ]]
+# >>> Configure our main dev project at the time.
 
 CLING_HOME="$HOME/src/pero/cling-main"
 [ -f "$CLING_HOME/.profile" ] && source "$CLING_HOME/.profile"
