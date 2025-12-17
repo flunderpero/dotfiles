@@ -2,7 +2,6 @@ require("cfg.options")
 require("cfg.keymaps")
 require("cfg.completion")
 require("cfg.filetypes")
-require("cfg.netrw")
 
 require("lang.go")
 require("lang.klar")
