@@ -118,8 +118,8 @@ export PATH="/opt/homebrew/opt/findutils/libexec/gnubin:$PATH"
 # Add the active gcloud-project to the right prompt. We need to directly access
 # the gcloud config files because the actual `gcloud` command is quite slow.
 __rprompt() {
-    local f="$HOME/.config/gcloud/configurations/config_$(cat ~/.config/gcloud/active_config)"
-    cat "$f" | awk -F "=" '/project/ {print $2}' | tr -d ' '
+    local f="$HOME/.config/gcloud/configurations/config_default"
+    cat "$f" | awk -F "=" '/^project/ {print $2}' | tr -d ' '
 }
 
 # Verify (asynchronously!) that our workaround still works.
