@@ -1,6 +1,8 @@
 alias ls="ls -G --color"
 alias ll="ls -lagh"
 alias ssh="ssh -A -X"
+alias ssht="ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no"
+alias scpt="scp -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no"
 alias dps="docker ps"
 alias k="kubectl"
 alias kg="k get"
