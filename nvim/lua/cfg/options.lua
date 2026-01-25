@@ -40,7 +40,7 @@ vim.opt.splitbelow = true
 vim.opt.hidden = true
 
 -- Automatically save before certain commands.
-vim.opt.autowriteall = true
+vim.opt.autowrite = true
 
 -- Automatically reload buffers.
 vim.opt.autoread = true
