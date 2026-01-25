@@ -18,12 +18,26 @@ vim.keymap.set({ "n", "i" }, "<left>", "<nop>")
 vim.keymap.set({ "n", "i" }, "<right>", "<nop>")
 
 -- Window navigation.
-vim.keymap.set("n", "<leader>g", ":1wincmd w<CR>", {silent = true })
-vim.keymap.set("n", "<leader>c", ":2wincmd w<CR>", {silent = true })
-vim.keymap.set("n", "<leader>r", ":3wincmd w<CR>", {silent = true })
-vim.keymap.set("n", "<leader>l", ":4wincmd w<CR>", {silent = true })
+vim.keymap.set("n", "<leader>g", ":1wincmd w<CR>", { silent = true })
+vim.keymap.set("n", "<leader>c", ":2wincmd w<CR>", { silent = true })
+vim.keymap.set("n", "<leader>r", ":3wincmd w<CR>", { silent = true })
+vim.keymap.set("n", "<leader>l", ":4wincmd w<CR>", { silent = true })
 
 -- Terminal: Enter normal mode.
 vim.keymap.set("t", "<C-n>", function()
 	vim.cmd("stopinsert")
 end, { silent = true })
+
+-- Copy absolute file path to clipboard.
+vim.keymap.set("n", "<leader>pC", function()
+	local path = vim.fn.expand("%:p")
+	vim.fn.setreg("+", path)
+	vim.notify("Copied absolute path:\n" .. path)
+end, { desc = "Copy absolute file path" })
+
+-- Copy relative file path to clipboard.
+vim.keymap.set("n", "<leader>pc", function()
+	local path = vim.fn.expand("%:.")
+	vim.fn.setreg("+", path)
+	vim.notify("Copied relative path:\n" .. path)
+end, { desc = "Copy relative file path (to cwd)" })
