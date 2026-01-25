@@ -6,6 +6,7 @@ end)
 
 require("conform").setup({
 	formatters_by_ft = {
+		go = { "golangci_lint_fmt" },
 		javascript = { "prettierd", "prettier", stop_after_first = true },
 		javascriptreact = { "prettierd", "prettier", stop_after_first = true },
 		lua = { "stylua" },
@@ -18,6 +19,24 @@ require("conform").setup({
 		lsp_format = "fallback",
 	},
 	formatters = {
+		golangci_lint_fmt = {
+			command = function()
+				local golangci = require("lang.golangci")
+				return golangci.base_command()[1]
+			end,
+			args = function()
+				local golangci = require("lang.golangci")
+				local cmd = golangci.base_command()
+				local args = {}
+				for i = 2, #cmd do
+					table.insert(args, cmd[i])
+				end
+				table.insert(args, "fmt")
+				table.insert(args, "--stdin")
+				return args
+			end,
+			stdin = true,
+		},
 		ocamlformat = {},
 	},
 })
