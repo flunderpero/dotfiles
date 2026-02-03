@@ -175,6 +175,9 @@ export USE_GKE_GCLOUD_AUTH_PLUGIN=True
 # https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
 export CLOUDSDK_PYTHON_SITEPACKAGES=1
 
+# Scaleway CLI 
+eval "$(scw autocomplete script shell=bash)"
+
 # Stern autocompletion
 source_cached_command stern --completion=bash
 
