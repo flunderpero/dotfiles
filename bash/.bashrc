@@ -218,6 +218,7 @@ function use_nvm() {
 PATH=$PATH:$HOME/.nvm/versions/node/v$NODE_VERSION/bin
 
 # LLVM
+export LLVM_HOME="$(brew --prefix llvm)"
 PATH=$PATH:$(brew --prefix llvm)/bin
 
 # pnpm
