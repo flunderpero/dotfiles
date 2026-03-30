@@ -1,4 +1,4 @@
-vim.pack.add({ "https://github.com/sindrets/diffview.nvim" }, { load = true })
+vim.pack.add({ "https://github.com/dlyongemallo/diffview.nvim" }, { load = true })
 
 local actions = require("diffview.actions")
 require("diffview").setup({
