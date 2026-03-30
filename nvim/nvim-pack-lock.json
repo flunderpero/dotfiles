@@ -130,6 +130,10 @@
       "rev": "11b0f3177e2854cafa0c4baef5329e7d0f0dccbd",
       "src": "https://github.com/NoahTheDuke/vim-just"
     },
+    "vim-llvm": {
+      "rev": "05ccc57d98398bddbbd71789c21914383fc9ad45",
+      "src": "https://github.com/rhysd/vim-llvm"
+    },
     "vim-repeat": {
       "rev": "65846025c15494983dafe5e3b46c8f88ab2e9635",
       "src": "https://github.com/tpope/vim-repeat"

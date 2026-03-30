@@ -65,6 +65,50 @@ end, { desc = "Diagnostics workspace" })
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 	callback = function(ev)
+		-- Enable LSP auto-completion
+		local client = vim.lsp.get_client_by_id(ev.data.client_id)
+		if client and client:supports_method("textDocument/completion") then
+			-- local chars = {}
+			-- for i = 33, 126 do
+			-- 	if i ~= 123 and i ~= 125 then -- skip { }
+			-- 		table.insert(chars, string.char(i))
+			-- 	end
+			-- end
+			-- client.server_capabilities.completionProvider.triggerCharacters = chars
+			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+
+            vim.keymap.set("i", "<C-space>", vim.lsp.completion.get)
+			vim.keymap.set("i", "<Tab>", function()
+				if vim.fn.pumvisible() == 1 then
+					return "<C-y>"
+				end
+                return "<Tab>"
+			end, { expr = true, noremap = true, desc = "Accept LSP completion" })
+
+            -- <CR> should dismiss completion (not accept), delegating to autopairs
+			-- (replace_keycodes=false because autopairs_cr() returns pre-escaped keys).
+			local npairs_ok, npairs = pcall(require, "nvim-autopairs")
+			local esc = npairs_ok and npairs.esc
+				or function(s)
+					return vim.api.nvim_replace_termcodes(s, true, true, true)
+				end
+
+			vim.keymap.set("i", "<CR>", function()
+				if vim.fn.pumvisible() == 1 then
+					if npairs_ok then
+						return esc("<C-e>") .. npairs.autopairs_cr()
+					end
+					return esc("<C-e><CR>")
+				end
+				if npairs_ok then
+					return npairs.autopairs_cr()
+				end
+				return esc("<CR>")
+			end, { expr = true, replace_keycodes = false })
+		end
+
+		vim.keymap.set("i", "<C-S>", vim.lsp.buf.signature_help, { desc = "Trigger signature help" })
+
 		-- Buffer local mappings. We want to use `fzf` for everything that would
 		-- otherwise populate the quickfix/location list.
 		vim.keymap.set(
