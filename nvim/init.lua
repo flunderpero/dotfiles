@@ -5,6 +5,7 @@ require("cfg.filetypes")
 
 require("lang.go")
 require("lang.klar")
+require("lang.metall")
 require("lang.markdown")
 require("lang.ocaml")
 require("lang.typescript")
