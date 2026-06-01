@@ -29,7 +29,7 @@ function _G.pr_lint_eslint()
 		"set makeprg="
 			.. prg
 			.. "\\ run\\ eslint\\ --report-unused-disable-directives\\ "
-			.. "--cache\\ --cache-location\\ .cache/eslint\\ --f\\ compact\\ ."
+			.. "--cache\\ --cache-location\\ .cache/eslint\\ --format\\ stylish\\ ."
 	)
 	vim.api.nvim_command("make")
 	if not vim.tbl_isempty(vim.fn.getqflist()) then
