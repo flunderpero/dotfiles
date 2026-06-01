@@ -10,6 +10,11 @@ vim.keymap.set("n", "<leader><ESC>", ":nohl<CR>")
 -- Select the last pasted text.
 vim.keymap.set("n", "gp", "`[v`]")
 
+-- In visual mode, paste over selection without yanking replaced text.
+-- This keeps the unnamed/default register unchanged.
+vim.keymap.set("x", "p", '"_dP')
+vim.keymap.set("x", "P", '"_dP')
+
 -- Simpler save command.
 vim.keymap.set("n", "<leader>w", ":wa<CR>")
 
