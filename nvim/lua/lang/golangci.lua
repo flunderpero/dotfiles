@@ -23,7 +23,7 @@ function M.base_command()
 	local paths = { "./tools/golangci-lint", "./golangci-lint" }
 	for _, path in ipairs(paths) do
 		if vim.fn.executable(path) == 1 then
-			_base_command = { path }
+			_base_command = { vim.fs.normalize(vim.fn.fnamemodify(path, ":p")) }
 			return _base_command
 		end
 	end
@@ -38,7 +38,7 @@ end
 function M.lsp_command()
 	local cmd = vim.list_extend(
 		vim.deepcopy(M.base_command()),
-		{ "run", "--output.json.path=stdout", "--show-stats=false", "--issues-exit-code=1" }
+		{ "run", "--path-mode=abs", "--output.json.path=stdout", "--show-stats=false", "--issues-exit-code=1" }
 	)
 	return cmd
 end

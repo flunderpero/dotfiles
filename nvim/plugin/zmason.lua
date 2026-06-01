@@ -9,10 +9,6 @@ vim.pack.add({
 require("mason").setup()
 
 local ensure_installed = vim.tbl_keys(vim.lsp._enabled_configs)
--- We have to add `golangci_lint_ls` manually, because we don't
--- use `vim.lsp.config(...)` to configure it but rather start it
--- ourselves. See `lang_go.lua`.
-table.insert(ensure_installed, "golangci_lint_ls")
 require("mason-lspconfig").setup({
 	automatic_enable = false,
 	ensure_installed = ensure_installed,
