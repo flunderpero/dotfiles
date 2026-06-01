@@ -54,11 +54,12 @@ __prompt() {
 
 # >>> SSH session ends here.
 
-if [ -n "$SSH_CLIENT" ] ; then
+if [ -n "$SSH_CLIENT" ] || [ -n "$container" ] ; then
     __rprompt() {
         hostname
     }
     [ -f "$HOME/.bash_profile" ] && ! grep -q ".bashrc" "$HOME/.bash_profile" && source "$HOME/.bash_profile"
+    [ -f "$HOME/.bash_aliases" ] && source "$HOME/.bash_aliases"
     [[ $- == *i* ]] && echo "I am a remote machine."
     return 0
 fi
@@ -216,10 +217,6 @@ function use_nvm() {
 # Because we don't want to load nvm we hard-code the PATH to the node version we
 # usually want.
 PATH=$PATH:$HOME/.nvm/versions/node/v$NODE_VERSION/bin
-
-# LLVM
-export LLVM_HOME="$(brew --prefix llvm)"
-PATH=$PATH:$(brew --prefix llvm)/bin
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
