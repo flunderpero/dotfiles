@@ -77,13 +77,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			-- client.server_capabilities.completionProvider.triggerCharacters = chars
 			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
 
-            vim.keymap.set("i", "<C-space>", vim.lsp.completion.get)
-			vim.keymap.set("i", "<Tab>", function()
+			vim.keymap.set("i", "<C-u>", function()
 				if vim.fn.pumvisible() == 1 then
 					return "<C-y>"
 				end
-                return "<Tab>"
-			end, { expr = true, noremap = true, desc = "Accept LSP completion" })
+				vim.schedule(vim.lsp.completion.get)
+				return ""
+			end, { expr = true, noremap = true, desc = "Open/accept LSP completion" })
 
             -- <CR> should dismiss completion (not accept), delegating to autopairs
 			-- (replace_keycodes=false because autopairs_cr() returns pre-escaped keys).

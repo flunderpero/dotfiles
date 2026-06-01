@@ -1,4 +1,7 @@
 vim.opt.completeopt = { "menuone", "noinsert", "popup", "fuzzy", "preview" }
+-- Include LSP omnifunc (`o`) in generic completion (`<C-n>` / `<C-p>`)
+-- and put it first so LSP candidates are prioritized.
+vim.opt.complete = { "o", ".", "w", "b", "u", "t" }
 vim.opt.pummaxwidth = math.floor(vim.o.columns * 0.5)
 
 -- Use arrow up/down for omnicomplete and wildmenu (cmdline completion).
