@@ -75,15 +75,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			-- 	end
 			-- end
 			-- client.server_capabilities.completionProvider.triggerCharacters = chars
-			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+			-- No autotrigger: 'autocomplete' drives the popup so it also offers words
+			-- from the current file. enable() still applies imports/snippets on accept.
+			vim.lsp.completion.enable(true, client.id, ev.buf)
 
 			vim.keymap.set("i", "<C-u>", function()
 				if vim.fn.pumvisible() == 1 then
+					if vim.fn.complete_info({ "selected" }).selected == -1 then
+						return "<C-n>"
+					end
 					return "<C-y>"
 				end
-				vim.schedule(vim.lsp.completion.get)
-				return ""
-			end, { expr = true, noremap = true, desc = "Open/accept LSP completion" })
+				return "<C-x><C-o>"
+			end, { expr = true, noremap = true, desc = "Trigger omni completion / select-or-accept" })
 
             -- <CR> should dismiss completion (not accept), delegating to autopairs
 			-- (replace_keycodes=false because autopairs_cr() returns pre-escaped keys).
