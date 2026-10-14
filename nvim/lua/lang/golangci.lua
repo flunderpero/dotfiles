@@ -19,13 +19,23 @@ function M.base_command()
 		return _base_command
 	end
 
-	-- Check for the binary in various locations.
-	local paths = { "./tools/golangci-lint", "./golangci-lint" }
-	for _, path in ipairs(paths) do
+	-- Search tools/ and all of its subfolders for a golangci-lint binary.
+	local matches = vim.fs.find("golangci-lint", {
+		path = vim.fs.joinpath(vim.fn.getcwd(), "tools"),
+		type = "file",
+		limit = math.huge,
+	})
+	for _, path in ipairs(matches) do
 		if vim.fn.executable(path) == 1 then
-			_base_command = { vim.fs.normalize(vim.fn.fnamemodify(path, ":p")) }
+			_base_command = { vim.fs.normalize(path) }
 			return _base_command
 		end
+	end
+
+	-- Check for the binary in the project root.
+	if vim.fn.executable("./golangci-lint") == 1 then
+		_base_command = { vim.fs.normalize(vim.fn.fnamemodify("./golangci-lint", ":p")) }
+		return _base_command
 	end
 
 	-- Fallback to $PATH.
