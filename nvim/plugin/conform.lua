@@ -7,6 +7,7 @@ end)
 require("conform").setup({
 	formatters_by_ft = {
 		go = { "golangci_lint_fmt" },
+		html = { "prettierd", "prettier", stop_after_first = true },
 		javascript = { "prettierd", "prettier", stop_after_first = true },
 		javascriptreact = { "prettierd", "prettier", stop_after_first = true },
 		lua = { "stylua" },
